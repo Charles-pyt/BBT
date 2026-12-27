@@ -14,5 +14,15 @@ wheels/
 
 # Personal files
 *.Guide
+
+# Keep example configuration
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# Database
 *.db
+*.sqlite3
 *.sqlite
