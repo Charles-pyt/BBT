@@ -1,0 +1,37 @@
+openterminal/
+├── pyproject.toml
+├── .env.example
+├── .gitignore
+├── README.md
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── config.py
+│   ├── database.py
+│   ├── models.py
+│   ├── routers/
+│   │   ├── __init__.py
+│   │   ├── instruments.py
+│   │   ├── watchlists.py
+│   │   └── macro.py
+│   ├── providers/
+│   │   ├── __init__.py
+│   │   ├── fmp.py
+│   │   ├── sec.py
+│   │   └── fred.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── market_data.py
+│   │   ├── normalization.py
+│   │   └── macro_data.py
+│   ├── templates/
+│   │   └── terminal.html
+│   └── static/
+│       ├── css/
+│       │   └── terminal.css
+│       └── js/
+│           └── terminal.js
+└── tests/
+    ├── test_normalization.py
+    ├── test_market_data.py
+    └── test_routes.py
