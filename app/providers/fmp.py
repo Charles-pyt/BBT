@@ -26,11 +26,28 @@ async def get_json(path: str, params: dict | None = None):
     return response.json()
 
 
-async def get_quote(symbol: str):
+async def get_quote(
+    symbol: str
+    ):
     return await get_json("quote", {"symbol": symbol.upper()})
 
+async def get_search(
+    query: str,
+    limit: int = 10,
+    exchange: str | None = None
+    ):
+    params = {
+        "query": query,
+        "limit": limit,
+    }
 
-async def get_daily_history(symbol: str):
+    if exchange:
+        params["exchange"] = exchange
+
+    return await get_json("search-symbol", params)
+async def get_daily_history(
+    symbol: str
+    ):
     return await get_json(
         "historical-price-eod/full",
         {"symbol": symbol.upper()},

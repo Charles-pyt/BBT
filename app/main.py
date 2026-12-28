@@ -1,7 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from .providers import get_json, get_quote, get_daily_history
+
+from .providers import get_quote, get_search, get_daily_history
 
 app = FastAPI(title="OpenTerminal", version="0.1.0")
 
@@ -13,6 +14,25 @@ templates = Jinja2Templates(directory="app/templates")
 def health():
     return {"status": "ok", "application": "OpenTerminal"}
 
+
 @app.get("/quote")
-async def quote(symbol: str):
+async def quote(
+    symbol: str
+    ):
     return await get_quote(symbol)
+
+
+@app.get("/search")
+async def search(
+    query: str,
+    limit: int = Query(default=10, ge=1, le=50),
+    exchange: str | None = None,
+    ):
+    return await get_search(query, limit, exchange)
+
+
+@app.get("/history")
+async def history(
+    symbol: str
+    ):
+    return await get_daily_history(symbol)
