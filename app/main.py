@@ -1,7 +1,6 @@
-from fastapi import FastAPI, Query, HTTPException
+from fastapi import FastAPI, Query, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-import json
 
 from .providers import get_quote, get_search, get_daily_history
 
@@ -16,6 +15,14 @@ def empty():
     raise HTTPException(
         status_code = 404,
         detail = "Please provide a valid endpoint"
+    )
+
+@app.get("/dashboard")
+async def dashboard(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="terminal.html",
+        context={}
     )
 
 @app.get("/health")
