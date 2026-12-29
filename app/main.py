@@ -1,6 +1,7 @@
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+import json
 
 from .providers import get_quote, get_search, get_daily_history
 
@@ -10,9 +11,18 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")
 
 
+@app.get("/")
+def empty():
+    raise HTTPException(
+        status_code = 404,
+        detail = "Please provide a valid endpoint"
+    )
+
 @app.get("/health")
 def health():
-    return {"status": "ok", "application": "OpenTerminal"}
+    return {
+        "status": "ok",
+        "application": "OpenTerminal"}
 
 
 @app.get("/quote")

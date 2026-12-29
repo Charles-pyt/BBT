@@ -22,6 +22,9 @@ async def get_json(path: str, params: dict | None = None):
     if response.status_code in (401, 403):
         raise FMPError("Accès refusé : vérifier la clé et le forfait.")
 
+    if response.status_code == 500:
+        raise FMPError("Code 500: Internal server error")
+
     response.raise_for_status()
     return response.json()
 

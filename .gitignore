@@ -26,3 +26,6 @@ wheels/
 *.db
 *.sqlite3
 *.sqlite
+
+# Agent
+.freebuff
