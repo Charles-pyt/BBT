@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OpenTerminal</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <header id="topbar">
+        <div>
+            <h1>OpenTerminal</h1>
+            <span>Financial Data Terminal</span>
+        </div>
+
+        <div id="system-status">
+            <span id="status-indicator"></span>
+            <span id="status-text">Connecting...</span>
+        </div>
+    </header>
+
+    <main id="terminal">
+
+        <section id="command-section">
+
+            <div id="command-wrapper">
+
+                <span class="command-prefix">></span>
+
+                <input
+                    id="command-input"
+                    type="text"
+                    placeholder="Enter command (HELP for assistance)"
+                >
+
+                <button id="enter-command">EXECUTE</button>
+
+            </div>
+
+            <div id="command-hint">
+                Try: QUOTE AAPL | SEARCH Apple | CHART MSFT
+            </div>
+
+        </section>
+
+        <section id="workspace">
+
+            <div class="panel" id="output-panel">
+
+                <div class="panel-header">
+                    <h2>Terminal Output</h2>
+                    <span id="output-status">READY</span>
+                </div>
+
+                <div id="terminal-output">
+                    <p class="system-message">
+                        OpenTerminal v0.1.0 initialized.
+                    </p>
+
+                    <p class="system-message">
+                        Type HELP to see available commands.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="/static/js/main.js"></script>
+
+</body>
+</html>
