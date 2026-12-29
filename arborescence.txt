@@ -27,10 +27,13 @@ openterminal/
 │   ├── templates/
 │   │   └── terminal.html
 │   └── static/
-│       ├── css/
-│       │   └── terminal.css
-│       └── js/
-│           └── terminal.js
+        ├── css/
+        │   └── style.css
+        └── js/
+            ├── main.js
+            ├── terminal.js
+            ├── api.js
+            └── chart.js
 └── tests/
     ├── test_normalization.py
     ├── test_market_data.py
